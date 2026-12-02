@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطبخ السوشي الكيوت — لعبة تحضير السوشي التفاعلية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Pastel kawaii palette & cozy kitchen styling */
+    :root {
+      --cream-bg: #fff9fb;
+      --peach-soft: #fff0e6;
+      --pink-accent: #ff6b9d;
+      --mint-accent: #25b8a8;
+      --plum-ink: #382546;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, #ffe5f0 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, #dffaf5 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, #fff0dc 0%, transparent 50%),
+        var(--cream-bg);
+      color: var(--plum-ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Cairo', sans-serif;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.86); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1.5deg); }
+      40% { transform: translateX(8px) rotate(1.5deg); }
+      60% { transform: translateX(-6px) rotate(-1deg); }
+      80% { transform: translateX(6px) rotate(1deg); }
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .float-soft {
+      animation: floatSoft 3.2s ease-in-out infinite;
+    }
+
+    .pop-bounce {
+      animation: popBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .shake-bonk {
+      animation: gentleShake 0.42s ease-in-out;
+    }
+
+    .sparkle-celebrate {
+      animation: sparklePulse 0.55s ease-in-out 2;
+    }
+
+    .kawaii-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2.5px solid #ffd6e8;
+      border-radius: 28px;
+      box-shadow: 0 12px 30px -12px rgba(145, 76, 122, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .pill-btn {
+      border-radius: 9999px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-2px);
+    }
+
+    .pill-btn:active:not(:disabled) {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #ff85ae 0%, #ff5c93 100%);
+      color: #ffffff;
+      border: 2.5px solid #df3e75;
+      box-shadow: 0 5px 0 #c53164, 0 10px 18px rgba(255, 92, 147, 0.28);
+    }
+
+    .btn-rose:active:not(:disabled) {
+      box-shadow: 0 1px 0 #c53164;
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #42d9c8 0%, #20b5a5 100%);
+      color: #ffffff;
+      border: 2.5px solid #149486;
+      box-shadow: 0 5px 0 #0f786c, 0 10px 18px rgba(32, 181, 165, 0.28);
+    }
+
+    .btn-mint:active:not(:disabled) {
+      box-shadow: 0 1px 0 #0f786c;
+    }
+
+    .btn-peach {
+      background: linear-gradient(180deg, #ffd480 0%, #f8b747 100%);
+      color: #4d2e00;
+      border: 2.5px solid #dc971f;
+      box-shadow: 0 5px 0 #bb7909, 0 10px 18px rgba(248, 183, 71, 0.28);
+    }
+
+    .btn-peach:active:not(:disabled) {
+      box-shadow: 0 1px 0 #bb7909;
+    }
+
+    .btn-lilac {
+      background: linear-gradient(180deg, #cbb0ff 0%, #a782f7 100%);
+      color: #ffffff;
+      border: 2.5px solid #885ee3;
+      box-shadow: 0 5px 0 #6d43c7, 0 10px 18px rgba(167, 130, 247, 0.25);
+    }
+
+    .btn-lilac:active:not(:disabled) {
+      box-shadow: 0 1px 0 #6d43c7;
+    }
+
+    .ingredient-card {
+      border-radius: 22px;
+      border: 2.5px solid #f2d9eb;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fb 100%);
+      box-shadow: 0 4px 0 #e7c6de, 0 6px 14px rgba(145, 90, 132, 0.08);
+      transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .ingredient-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #ff9ec4;
+    }
+
+    .ingredient-card:active:not(:disabled) {
+      transform: translateY(3px) scale(0.97);
+      box-shadow: 0 1px 0 #e7c6de;
+    }
+
+    .ingredient-card.hint-highlight {
+      border-color: #f59e0b !important;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%) !important;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35), 0 5px 0 #d97706 !important;
+      animation: sparklePulse 0.85s ease-in-out infinite;
+    }
+
+    .ingredient-card.used-in-roll {
+      opacity: 0.72;
+      background: #f8f4fa;
+      border-style: dashed;
+    }
+
+    .bamboo-mat {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #e8be86 0px,
+          #e8be86 10px,
+          #d7a669 10px,
+          #d7a669 12px
+        );
+      border: 3px solid #bd8747;
+      border-radius: 24px;
+      box-shadow: inset 0 2px 6px rgba(120, 74, 24, 0.22), 0 6px 16px rgba(150, 100, 50, 0.12);
+    }
+
+    .mode-chip.active-mode {
+      background: linear-gradient(180deg, #ff85ae 0%, #ff5c93 100%);
+      color: #ffffff;
+      border-color: #df3e75;
+      box-shadow: 0 4px 0 #c53164;
+    }
+  </style>
+</head>
+<body class="px-3 py-4 sm:px-6 sm:py-6">
+  <div class="max-w-5xl mx-auto space-y-4 sm:space-y-5">
+
+    <!-- Top Header -->
+    <header class="kawaii-card px-4 py-3 sm:px-6 sm:py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Cute Sushi Mascot SVG -->
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-200 via-amber-100 to-teal-200 flex items-center justify-center border-2 border-white shadow-sm float-soft shrink-0">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true">
+            <rect x="11" y="18" width="42" height="32" rx="14" fill="#3a2d38"/>
+            <rect x="15" y="22" width="34" height="24" rx="11" fill="#ffffff"/>
+            <ellipse cx="32" cy="35" rx="10" ry="8" fill="#ff9ebb"/>
+            <circle cx="25" cy="32" r="2.7" fill="#382546"/>
+            <circle cx="39" cy="32" r="2.7" fill="#382546"/>
+            <circle cx="24.2" cy="31.2" r="0.9" fill="#ffffff"/>
+            <circle cx="38.2" cy="31.2" r="0.9" fill="#ffffff"/>
+            <path d="M29 37 Q32 40 35 37" fill="none" stroke="#382546" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#382546]">مطبخ السوشي الكيوت</h1>
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-600 border border-pink-200">
+              🍣 ترتيب سري
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#6b4f7a] font-semibold">
+            اكتشفا الترتيب الصحيح للمكونات بأنفسكما أو اطلبا <span class="text-amber-700 font-extrabold">مساعدة</span> عند الحاجة!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 me-auto sm:me-0">
+        <button id="lobbyBtn" type="button" class="pill-btn btn-lilac px-3.5 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+          <span>🏠</span>
+          <span>الرئيسية</span>
+        </button>
+        <button id="soundBtn" type="button" class="pill-btn btn-peach px-3.5 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundText">الصوت شغال</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Score & Turn Strip -->
+    <section id="scoreStrip" aria-label="لوحة النقاط والأدوار" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 items-stretch">
+      <!-- Player 1 -->
+      <div id="p1Box" class="rounded-3xl p-3 sm:p-4 bg-white/90 border-2 border-[#ff9ec4] shadow-sm transition-all">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xl sm:text-2xl">🍓</span>
+            <span id="p1NameOut" class="font-bold text-sm sm:text-lg text-[#d63970] truncate">صديقتي 1</span>
+          </div>
+          <span id="p1TurnTag" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-600">
+            اللاعب 1
+          </span>
+        </div>
+        <div class="mt-1.5 flex items-baseline justify-between">
+          <span id="p1ScoreOut" class="font-display text-2xl sm:text-4xl font-bold text-[#ff4b88]">0</span>
+          <span id="p1RollsOut" class="text-xs font-bold text-pink-500">0 رول مكتمل</span>
+        </div>
+      </div>
+
+      <!-- Center Status -->
+      <div class="rounded-3xl p-3 sm:p-4 bg-gradient-to-b from-white to-[#fff5fa] border-2 border-pink-200 text-center flex flex-col justify-center shadow-sm">
+        <div id="modeBadgeOut" class="text-xs font-extrabold text-pink-600">تحدي 2 لاعبين</div>
+        <div id="turnHeadlineOut" class="font-bold text-base sm:text-lg text-[#382546] mt-0.5">اختاري الوضع للبدء</div>
+        <div id="rollsGoalOut" class="text-xs font-bold text-[#715580] mt-0.5">هدف الفوز: 4 رولات لكل لاعبة</div>
+      </div>
+
+      <!-- Player 2 (Hidden in Solo Mode) -->
+      <div id="p2Box" class="rounded-3xl p-3 sm:p-4 bg-white/90 border-2 border-[#7ae5da] shadow-sm transition-all">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xl sm:text-2xl">🧸</span>
+            <span id="p2NameOut" class="font-bold text-sm sm:text-lg text-[#138f82] truncate">صديقتي 2</span>
+          </div>
+          <span id="p2TurnTag" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700">
+            اللاعب 2
+          </span>
+        </div>
+        <div class="mt-1.5 flex items-baseline justify-between">
+          <span id="p2ScoreOut" class="font-display text-2xl sm:text-4xl font-bold text-[#1cb5a6]">0</span>
+          <span id="p2RollsOut" class="text-xs font-bold text-teal-600">0 رول مكتمل</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Toast -->
+    <div id="feedbackBanner" class="hidden rounded-2xl px-4 py-2.5 text-center font-bold text-sm border-2 shadow-sm pop-bounce" role="status" aria-live="polite"></div>
+
+    <!-- LOBBY / SETUP VIEW -->
+    <main id="lobbyView" class="kawaii-card p-5 sm:p-8 space-y-6 pop-bounce">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs sm:text-sm font-extrabold border border-amber-200">
+          <span>🍡</span>
+          <span>بدون أرقام خطوات أو أسهم ترتيب تلقائية!</span>
+          <span>🍡</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#382546]">جاهزات لتحضير أشهى رولات السوشي؟</h2>
+        <p class="text-sm sm:text-base text-[#694e78] font-semibold leading-relaxed">
+          كل طلب سوشي له ترتيب خاص من المكونات! اختاري المكونات واحدًا تلو الآخر بالترتيب الصحيح، وإذا احترتما اضغطا زر <span class="text-amber-700 font-extrabold">مساعدة 💡</span>. أي مكوّن بترتيب خاطئ يهزّ الطاولة بلطف ويعيد الرول من البداية!
+        </p>
+      </div>
+
+      <!-- Play Mode Selector -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="selectTwoPlayersBtn" type="button" class="pill-btn mode-chip active-mode px-5 py-2.5 text-sm sm:text-base font-extrabold border-2 border-pink-300">
+          👯‍♀️ تحدي 2 لاعبين
+        </button>
+        <button id="selectSoloBtn" type="button" class="pill-btn mode-chip px-5 py-2.5 text-sm sm:text-base font-extrabold bg-white text-[#4b345c] border-2 border-purple-200">
+          🧘‍♀️ لعب فردي هادئ
+        </button>
+      </div>
+
+      <!-- Custom Names Inputs -->
+      <div id="namesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
+        <label class="flex items-center gap-2 bg-pink-50/90 border-2 border-pink-200 rounded-2xl px-3.5 py-2">
+          <span class="text-xl">🍓</span>
+          <span id="p1InputLabel" class="text-xs font-extrabold text-pink-600 shrink-0">اسم لاعب 1</span>
+          <input id="p1NameInput" type="text" maxlength="14" value="صديقتي 1" aria-label="اسم اللاعب الأول"
+                 class="w-full bg-transparent font-bold text-[#382546] focus:outline-none text-sm sm:text-base" />
+        </label>
+
+        <label id="p2NameLabelWrap" class="flex items-center gap-2 bg-teal-50/90 border-2 border-teal-200 rounded-2xl px-3.5 py-2">
+          <span class="text-xl">🧸</span>
+          <span class="text-xs font-extrabold text-teal-700 shrink-0">اسم لاعب 2</span>
+          <input id="p2NameInput" type="text" maxlength="14" value="صديقتي 2" aria-label="اسم اللاعب الثاني"
+                 class="w-full bg-transparent font-bold text-[#382546] focus:outline-none text-sm sm:text-base" />
+        </label>
+      </div>
+
+      <!-- Sushi Roll Menu Preview (No step order shown!) -->
+      <div class="space-y-3">
+        <h3 class="text-center text-base sm:text-lg font-extrabold text-[#493159]">قائمة رولات السوشي في المطبخ:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-3xl p-4 bg-gradient-to-b from-[#fff5f9] to-white border-2 border-pink-200 space-y-1.5">
+            <div class="text-3xl">🍣🥑</div>
+            <h4 class="font-extrabold text-base text-[#382546]">رول السلمون الكيوت</h4>
+            <p class="text-xs text-[#6c527a] font-semibold">سلمون طازج، أفوكادو، جبن كريمي، سمسم، والمزيد...</p>
+          </div>
+          <div class="rounded-3xl p-4 bg-gradient-to-b from-[#f2fffc] to-white border-2 border-teal-200 space-y-1.5">
+            <div class="text-3xl">🥑🥒</div>
+            <h4 class="font-extrabold text-base text-[#382546]">رول الأفوكادو اللطيف</h4>
+            <p class="text-xs text-[#6c527a] font-semibold">أفوكادو ناعم، خيار مقرمش، صوص خاص، وسمسم...</p>
+          </div>
+          <div class="rounded-3xl p-4 bg-gradient-to-b from-[#f7f2ff] to-white border-2 border-purple-200 space-y-1.5">
+            <div class="text-3xl">🍤🐟</div>
+            <h4 class="font-extrabold text-base text-[#382546]">رول التونة والجمبري</h4>
+            <p class="text-xs text-[#6c527a] font-semibold">جمبري شهي، تونة لذيذة، صوص خاص، وخيار...</p>
+          </div>
+          <div class="rounded-3xl p-4 bg-gradient-to-b from-[#fffaf0] to-white border-2 border-amber-200 space-y-1.5">
+            <div class="text-3xl">🥭✨</div>
+            <h4 class="font-extrabold text-base text-[#382546]">رول المانجو السحري</h4>
+            <p class="text-xs text-[#6c527a] font-semibold">مانجو حلوة، جبن كريمي، أفوكادو، ولمسة سمسم...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start CTA -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button id="startKitchenBtn" type="button" class="pill-btn btn-rose px-8 py-3.5 text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <span>👩‍🍳</span>
+          <span>افتحوا المطبخ وابدأوا!</span>
+        </button>
+        <button id="resetTotalsBtn" type="button" class="pill-btn bg-white text-[#694e78] border-2 border-purple-200 px-4 py-3 text-xs sm:text-sm font-bold shadow-sm">
+          تصفير النتائج
+        </button>
+      </div>
+    </main>
+
+    <!-- ACTIVE KITCHEN GAME VIEW -->
+    <section id="kitchenView" class="hidden kawaii-card p-4 sm:p-6 space-y-4 pop-bounce" aria-live="polite">
+      <!-- Top Order & Help Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-pink-100">
+        <div class="flex items-center gap-3">
+          <div id="orderEmojiBadge" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-100 via-amber-50 to-teal-100 border-2 border-pink-200 flex items-center justify-center text-3xl shadow-sm shrink-0">
+            🍣
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">الطلب الحالي</span>
+              <span id="helpUsedBadge" class="hidden text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                💡 تم استخدام مساعدة في هذا الرول
+              </span>
+            </div>
+            <h2 id="currentRollTitle" class="text-xl sm:text-2xl font-extrabold text-[#382546] mt-0.5">رول السلمون الكيوت</h2>
+            <p id="currentRollDesc" class="text-xs sm:text-sm text-[#6b4f7a] font-semibold">
+              اضغطي على المكونات بالترتيب الصحيح لتحضير هذا الرول!
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 me-auto sm:me-0">
+          <button id="helpBtn" type="button" class="pill-btn btn-peach px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+            <span>💡</span>
+            <span>مساعدة</span>
+          </button>
+          <button id="clearRollBtn" type="button" class="pill-btn bg-white text-[#5d436e] border-2 border-purple-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold shadow-sm">
+            <span>🧹</span>
+            <span>مسح الرول</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Subtle Hint Box (Only appears when player clicks مساعدة) -->
+      <div id="hintCallout" class="hidden rounded-2xl px-4 py-3 bg-amber-50 border-2 border-amber-300 text-amber-950 text-xs sm:text-sm font-bold flex items-center justify-between gap-2 pop-bounce">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💡</span>
+          <span id="hintMessageText">تلميح المساعدة يظهر هنا.</span>
+        </div>
+        <span id="hintCountPill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900 shrink-0">
+          مساعدات هذا الرول: 0
+        </span>
+      </div>
+
+      <!-- Bamboo Mat & Assembled Sushi Visual Stage (No sequence numbers shown) -->
+      <div id="matShakeWrapper" class="bamboo-mat p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[#57340d] bg-white/75 backdrop-blur-xs rounded-2xl px-3.5 py-2">
+          <span>🎋 حصيرة التحضير — ضعي المكونات بالترتيب الصحيح</span>
+          <span id="assembledCountLabel">الموضوع: 0 من ?</span>
+        </div>
+
+        <!-- Visual Layers Container -->
+        <div id="assembledLayersTray" class="min-h-[96px] sm:min-h-[112px] rounded-2xl bg-white/70 border-2 border-amber-200/90 p-3 flex flex-wrap items-center justify-center gap-2.5">
+          <span class="text-xs sm:text-sm font-bold text-[#7c5a32]">ابدئي باختيار أول مكوّن من الأسفل...</span>
+        </div>
+      </div>
+
+      <!-- Available Ingredients Grid (Unordered & no sequence numbers) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-extrabold text-[#382546]">🧺 طاولة المكونات — اختاري المكوّن التالي:</h3>
+          <span class="text-xs font-bold text-[#765985]">الترتيب مخفي حتى تكتشفيه أو تطلبي مساعدة</span>
+        </div>
+        <div id="ingredientsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3"></div>
+      </div>
+
+      <!-- Victory / Round Complete Card -->
+      <div id="victoryCard" class="hidden rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-[#fff5fa] via-white to-[#effffc] border-2 border-pink-200 text-center space-y-3 pop-bounce">
+        <div id="victoryEmoji" class="text-5xl">🎉🍣</div>
+        <h3 id="victoryTitle" class="text-2xl sm:text-3xl font-extrabold text-[#382546]">أحسنتِ! رول سوشي مثالي!</h3>
+        <p id="victorySub" class="text-sm sm:text-base font-semibold text-[#684e78] max-w-lg mx-auto"></p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button id="nextOrderBtn" type="button" class="pill-btn btn-rose px-6 py-3 text-base font-extrabold">
+            الطلب التالي 🍣
+          </button>
+          <button id="newMatchBtn" type="button" class="pill-btn btn-mint px-5 py-3 text-base font-extrabold">
+            جولة جديدة 🔄
+          </button>
+          <button id="backHomeFromEndBtn" type="button" class="pill-btn btn-lilac px-5 py-3 text-base font-extrabold">
+            القائمة 🏠
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    /**
+     * مطبخ السوشي الكيوت — لعبة تحضير السوشي باللغة العربية (RTL)
+     * - ترتيب المكونات لكل رول غير معروض تلقائياً ولا توجد أرقام خطوات أو أسهم.
+     * - زر "مساعدة" يكشف تلميحاً لطيفاً ويبرز المكوّن المطلوب التالي دون إظهار التسلسل الكامل.
+     * - يدعم تحدي لاعبين (تبادل الأدوار والتنافس على إنهاء الرولات) أو اللعب الفردي.
+     */
+    (function () {
+      "use strict";
+
+      // ==========================================
+      // 1. GENTLE WEB AUDIO SOUND ENGINE
+      // ==========================================
+      const SoundFX = {
+        ctx: null,
+        enabled: true,
+
+        ensureCtx() {
+          if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+        },
+
+        tone(freq, duration = 0.12, type = "sine", vol = 0.12, delay = 0, slideTo = null) {
+          if (!this.enabled) return;
+          try {
+            this.ensureCtx();
+            if (!this.ctx) return;
+
+            const now = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo !== null) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(45, slideTo), now + duration);
+            }
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (e) {
+            // Ignore audio errors on restricted devices
+          }
+        },
+
+        placeGood() {
+          this.tone(587.33, 0.09, "triangle", 0.13, 0);
+          this.tone(783.99, 0.11, "sine", 0.11, 0.05);
+        },
+
+        bonkWrong() {
+          this.tone(240, 0.16, "sawtooth", 0.08, 0, 130);
+        },
+
+        hintChime() {
+          this.tone(659.25, 0.1, "sine", 0.11, 0);
+          this.tone(987.77, 0.14, "sine", 0.11, 0.08);
+        },
+
+        rollComplete() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => {
+            this.tone(n, 0.15, "triangle", 0.13, i * 0.09);
+          });
+        },
+
+        clickSoft() {
+          this.tone(500, 0.07, "sine", 0.09, 0, 650);
+        }
+      };
+
+      // ==========================================
+      // 2. INGREDIENTS & SUSHI ROLL RECIPES
+      // ==========================================
+      const INGREDIENTS = [
+        { id: "mat", name: "حصيرة البامبو", emoji: "🎋" },
+        { id: "nori", name: "ورقة النوري", emoji: "🟩" },
+        { id: "rice", name: "أرز السوشي", emoji: "🍚" },
+        { id: "salmon", name: "سلمون طازج", emoji: "🍣" },
+        { id: "avocado", name: "أفوكادو", emoji: "🥑" },
+        { id: "cucumber", name: "خيار", emoji: "🥒" },
+        { id: "cream_cheese", name: "جبن كريمي", emoji: "🧀" },
+        { id: "sauce", name: "صوص خاص", emoji: "🍯" },
+        { id: "sesame", name: "سمسم", emoji: "✨" },
+        { id: "shrimp", name: "جمبري شهي", emoji: "🍤" },
+        { id: "tuna", name: "تونة لذيذة", emoji: "🐟" },
+        { id: "mango", name: "مانجو حلوة", emoji: "🥭" }
+      ];
+
+      const ROLL_ORDERS = [
+        {
+          id: "salmon_cute",
+          title: "رول السلمون الكيوت",
+          emoji: "🍣🥑",
+          tagline: "رول وردي لطيف بالسلمون الطازج والأفوكادو والجبن الكريمي والسمسم.",
+          sequence: ["mat", "nori", "rice", "cream_cheese", "salmon", "avocado", "sesame"]
+        },
+        {
+          id: "avocado_sweet",
+          title: "رول الأفوكادو اللطيف",
+          emoji: "🥑🥒",
+          tagline: "رول أخضر منعش بالأفوكادو والخيار والصوص الخاص ولمسة السمسم.",
+          sequence: ["mat", "nori", "rice", "cucumber", "avocado", "sauce", "sesame"]
+        },
+        {
+          id: "tuna_shrimp",
+          title: "رول التونة والجمبري",
+          emoji: "🍤🐟",
+          tagline: "رول بحري مميز يجمع التونة والجمبري والخيار مع الصوص الخاص.",
+          sequence: ["mat", "nori", "rice", "tuna", "shrimp", "cucumber", "sauce"]
+        },
+        {
+          id: "mango_magic",
+          title: "رول المانجو السحري",
+          emoji: "🥭✨",
+          tagline: "رول استوائي حلو بالمانجو والجبن الكريمي والأفوكادو والسمسم.",
+          sequence: ["mat", "nori", "rice", "cream_cheese", "mango", "avocado", "sesame"]
+        }
+      ];
+
+      // ==========================================
+      // 3. GAME STATE & DOM ELEMENTS
+      // ==========================================
+      const state = {
+        mode: "two", // "two" | "solo"
+        p1Name: "صديقتي 1",
+        p2Name: "صديقتي 2",
+        activePlayer: 1, // 1 or 2
+        p1Score: 0,
+        p2Score: 0,
+        p1Rolls: 0,
+        p2Rolls: 0,
+        targetRollsToWin: 4,
+        currentRollIndex: 0,
+        placedIngredients: [], // array of ingredient ids placed in current roll
+        hintedIngredientId: null,
+        hintsUsedOnRoll: 0,
+        matchOver: false,
+        bannerTimer: null
+      };
+
+      const dom = {
+        lobbyView: document.getElementById("lobbyView"),
+        kitchenView: document.getElementById("kitchenView"),
+        feedbackBanner: document.getElementById("feedbackBanner"),
+        scoreStrip: document.getElementById("scoreStrip"),
+        selectTwoPlayersBtn: document.getElementById("selectTwoPlayersBtn"),
+        selectSoloBtn: document.getElementById("selectSoloBtn"),
+        p1NameInput: document.getElementById("p1NameInput"),
+        p2NameInput: document.getElementById("p2NameInput"),
+        p2NameLabelWrap: document.getElementById("p2NameLabelWrap"),
+        p1InputLabel: document.getElementById("p1InputLabel"),
+        p1NameOut: document.getElementById("p1NameOut"),
+        p2NameOut: document.getElementById("p2NameOut"),
+        p2Box: document.getElementById("p2Box"),
+        p1Box: document.getElementById("p1Box"),
+        p1ScoreOut: document.getElementById("p1ScoreOut"),
+        p2ScoreOut: document.getElementById("p2ScoreOut"),
+        p1RollsOut: document.getElementById("p1RollsOut"),
+        p2RollsOut: document.getElementById("p2RollsOut"),
+        modeBadgeOut: document.getElementById("modeBadgeOut"),
+        turnHeadlineOut: document.getElementById("turnHeadlineOut"),
+        rollsGoalOut: document.getElementById("rollsGoalOut"),
+        orderEmojiBadge: document.getElementById("orderEmojiBadge"),
+        currentRollTitle: document.getElementById("currentRollTitle"),
+        currentRollDesc: document.getElementById("currentRollDesc"),
+        helpBtn: document.getElementById("helpBtn"),
+        clearRollBtn: document.getElementById("clearRollBtn"),
+        hintCallout: document.getElementById("hintCallout"),
+        hintMessageText: document.getElementById("hintMessageText"),
+        hintCountPill: document.getElementById("hintCountPill"),
+        helpUsedBadge: document.getElementById("helpUsedBadge"),
+        matShakeWrapper: document.getElementById("matShakeWrapper"),
+        assembledCountLabel: document.getElementById("assembledCountLabel"),
+        assembledLayersTray: document.getElementById("assembledLayersTray"),
+        ingredientsGrid: document.getElementById("ingredientsGrid"),
+        victoryCard: document.getElementById("victoryCard"),
+        victoryEmoji: document.getElementById("victoryEmoji"),
+        victoryTitle: document.getElementById("victoryTitle"),
+        victorySub: document.getElementById("victorySub"),
+        soundBtn: document.getElementById("soundBtn"),
+        soundIcon: document.getElementById("soundIcon"),
+        soundText: document.getElementById("soundText")
+      };
+
+      function getIngredientById(id) {
+        return INGREDIENTS.find((item) => item.id === id);
+      }
+
+      function getCurrentRoll() {
+        return ROLL_ORDERS[state.currentRollIndex % ROLL_ORDERS.length];
+      }
+
+      function showBanner(msg, tone = "info") {
+        dom.feedbackBanner.textContent = msg;
+        dom.feedbackBanner.className = "rounded-2xl px-4 py-2.5 text-center font-bold text-sm border-2 shadow-sm pop-bounce";
+
+        if (tone === "error") {
+          dom.feedbackBanner.classList.add("bg-rose-100", "text-rose-900", "border-rose-300");
+        } else if (tone === "success") {
+          dom.feedbackBanner.classList.add("bg-emerald-100", "text-emerald-900", "border-emerald-300");
+        } else if (tone === "hint") {
+          dom.feedbackBanner.classList.add("bg-amber-100", "text-amber-950", "border-amber-300");
+        } else {
+          dom.feedbackBanner.classList.add("bg-purple-100", "text-purple-900", "border-purple-300");
+        }
+
+        clearTimeout(state.bannerTimer);
+        state.bannerTimer = setTimeout(() => {
+          dom.feedbackBanner.classList.add("hidden");
+        }, 2800);
+      }
+
+      function syncNamesAndModeUI() {
+        const n1 = (dom.p1NameInput.value || "").trim();
+        const n2 = (dom.p2NameInput.value || "").trim();
+        state.p1Name = n1 || (state.mode === "solo" ? "شيف السوشي" : "صديقتي 1");
+        state.p2Name = n2 || "صديقتي 2";
+
+        dom.p1NameOut.textContent = state.p1Name;
+        dom.p2NameOut.textContent = state.p2Name;
+        dom.p1InputLabel.textContent = state.mode === "solo" ? "اسم اللاعب" : "اسم لاعب 1";
+
+        if (state.mode === "solo") {
+          dom.p2NameLabelWrap.classList.add("hidden");
+          dom.p2Box.classList.add("hidden");
+          dom.scoreStrip.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4 items-stretch";
+          dom.modeBadgeOut.textContent = "لعب فردي هادئ";
+          dom.rollsGoalOut.textContent = "حضّري الرولات بهدوء واجمعي النقاط";
+        } else {
+          dom.p2NameLabelWrap.classList.remove("hidden");
+          dom.p2Box.classList.remove("hidden");
+          dom.scoreStrip.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 items-stretch";
+          dom.modeBadgeOut.textContent = "تحدي 2 لاعبين";
+          dom.rollsGoalOut.textContent = `أول من تنهي ${state.targetRollsToWin} رولات تفوز!`;
+        }
+
+        refreshScoreboardAndTurn();
+      }
+
+      function refreshScoreboardAndTurn() {
+        dom.p1ScoreOut.textContent = Math.max(0, state.p1Score);
+        dom.p2ScoreOut.textContent = Math.max(0, state.p2Score);
+        dom.p1RollsOut.textContent = `${state.p1Rolls} رول مكتمل`;
+        dom.p2RollsOut.textContent = `${state.p2Rolls} رول مكتمل`;
+
+        if (state.mode === "solo") {
+          dom.turnHeadlineOut.textContent = `دور ${state.p1Name}`;
+          dom.p1Box.classList.add("ring-4", "ring-pink-200");
+          dom.p2Box.classList.remove("ring-4", "ring-teal-200");
+        } else {
+          const activeName = state.activePlayer === 1 ? state.p1Name : state.p2Name;
+          dom.turnHeadlineOut.textContent = `دور ${activeName} الآن!`;
+          dom.p1Box.classList.toggle("ring-4", state.activePlayer === 1);
+          dom.p1Box.classList.toggle("ring-pink-200", state.activePlayer === 1);
+          dom.p2Box.classList.toggle("ring-4", state.activePlayer === 2);
+          dom.p2Box.classList.toggle("ring-teal-200", state.activePlayer === 2);
+        }
+      }
+
+      // ==========================================
+      // 4. ROLL ASSEMBLY, MISTAKES & HELP LOGIC
+      // ==========================================
+      function resetCurrentRollAttempt(clearHintHighlight = true) {
+        state.placedIngredients = [];
+        if (clearHintHighlight) {
+          state.hintedIngredientId = null;
+        }
+        renderMatTray();
+        renderIngredientsGrid();
+      }
+
+      function loadOrderForCurrentRoll() {
+        const roll = getCurrentRoll();
+        state.placedIngredients = [];
+        state.hintedIngredientId = null;
+        state.hintsUsedOnRoll = 0;
+
+        dom.orderEmojiBadge.textContent = roll.emoji;
+        dom.currentRollTitle.textContent = roll.title;
+        dom.currentRollDesc.textContent = roll.tagline;
+
+        dom.hintCallout.classList.add("hidden");
+        dom.helpUsedBadge.classList.add("hidden");
+        dom.victoryCard.classList.add("hidden");
+
+        renderMatTray();
+        renderIngredientsGrid();
+        refreshScoreboardAndTurn();
+      }
+
+      function renderMatTray() {
+        const roll = getCurrentRoll();
+        dom.assembledCountLabel.textContent = `الموضوع: ${state.placedIngredients.length} من ${roll.sequence.length}`;
+        dom.assembledLayersTray.innerHTML = "";
+
+        if (state.placedIngredients.length === 0) {
+          const placeholder = document.createElement("span");
+          placeholder.className = "text-xs sm:text-sm font-bold text-[#7c5a32]";
+          placeholder.textContent = "ابدئي باختيار أول مكوّن من الأسفل...";
+          dom.assembledLayersTray.appendChild(placeholder);
+          return;
+        }
+
+        // Render placed ingredients without sequence numbers
+        state.placedIngredients.forEach((ingId) => {
+          const ing = getIngredientById(ingId);
+          if (!ing) return;
+
+          const chip = document.createElement("div");
+          chip.className =
+            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-white border-2 border-pink-200 shadow-xs text-xs sm:text-sm font-extrabold text-[#382546] pop-bounce";
+          chip.innerHTML = `<span class="text-lg">${ing.emoji}</span><span>${ing.name}</span>`;
+          dom.assembledLayersTray.appendChild(chip);
+        });
+      }
+
+      function renderIngredientsGrid() {
+        dom.ingredientsGrid.innerHTML = "";
+
+        INGREDIENTS.forEach((ing) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ingredient-card p-3 sm:p-3.5 flex flex-col items-center justify-center gap-1 text-center";
+
+          if (state.placedIngredients.includes(ing.id)) {
+            btn.classList.add("used-in-roll");
+          }
+          if (state.hintedIngredientId === ing.id) {
+            btn.classList.add("hint-highlight");
+          }
+
+          btn.disabled = state.matchOver;
+          btn.innerHTML = `
+            <span class="text-2xl sm:text-3xl leading-none">${ing.emoji}</span>
+            <span class="text-xs sm:text-sm font-extrabold text-[#382546] mt-0.5">${ing.name}</span>
+          `;
+
+          btn.addEventListener("click", () => handleIngredientPick(ing.id));
+          dom.ingredientsGrid.appendChild(btn);
+        });
+      }
+
+      function triggerGentleBonk() {
+        SoundFX.bonkWrong();
+        dom.matShakeWrapper.classList.remove("shake-bonk");
+        void dom.matShakeWrapper.offsetWidth;
+        dom.matShakeWrapper.classList.add("shake-bonk");
+      }
+
+      function handleIngredientPick(ingId) {
+        if (state.matchOver) return;
+
+        const roll = getCurrentRoll();
+        const nextExpectedId = roll.sequence[state.placedIngredients.length];
+        const activePlayerName = state.mode === "solo" ? state.p1Name : (state.activePlayer === 1 ? state.p1Name : state.p2Name);
+
+        if (ingId === nextExpectedId) {
+          SoundFX.placeGood();
+          state.placedIngredients.push(ingId);
+          state.hintedIngredientId = null;
+          renderMatTray();
+          renderIngredientsGrid();
+
+          // Check if roll is complete
+          if (state.placedIngredients.length === roll.sequence.length) {
+            completeCurrentRoll(activePlayerName, roll);
+          }
+        } else {
+          // Wrong ingredient order: gentle bonk, reset current roll attempt, and switch turn in 2-player mode
+          triggerGentleBonk();
+
+          if (state.mode === "two") {
+            if (state.activePlayer === 1) {
+              state.p1Score = Math.max(0, state.p1Score - 1);
+            } else {
+              state.p2Score = Math.max(0, state.p2Score - 1);
+            }
+            state.activePlayer = state.activePlayer === 1 ? 2 : 1;
+            const nextName = state.activePlayer === 1 ? state.p1Name : state.p2Name;
+            showBanner(`أوبس! هذا ليس المكوّن التالي في الترتيب — أعدنا الرول ودور ${nextName} الآن!`, "error");
+          } else {
+            state.p1Score = Math.max(0, state.p1Score - 1);
+            showBanner("أوبس! الترتيب مختلف قليلًا — أعدنا الرول من البداية، جرّبي مجددًا!", "error");
+          }
+
+          resetCurrentRollAttempt(true);
+          refreshScoreboardAndTurn();
+        }
+      }
+
+      function completeCurrentRoll(playerName, roll) {
+        SoundFX.rollComplete();
+
+        const basePoints = state.hintsUsedOnRoll === 0 ? 10 : 6;
+        if (state.activePlayer === 1 || state.mode === "solo") {
+          state.p1Score += basePoints;
+          state.p1Rolls += 1;
+        } else {
+          state.p2Score += basePoints;
+          state.p2Rolls += 1;
+        }
+
+        refreshScoreboardAndTurn();
+        dom.matShakeWrapper.classList.add("sparkle-celebrate");
+        setTimeout(() => dom.matShakeWrapper.classList.remove("sparkle-celebrate"), 1150);
+
+        const helpNote = state.hintsUsedOnRoll > 0 ? " (تمت بمساعدة 💡)" : " (بدون مساعدة ✨)";
+        showBanner(`يا سلام! ${playerName} أنهت ${roll.title} (+${basePoints} نقاط)${helpNote}`, "success");
+
+        // Check if 2-player match reached target rolls
+        if (state.mode === "two") {
+          const p1Won = state.p1Rolls >= state.targetRollsToWin;
+          const p2Won = state.p2Rolls >= state.targetRollsToWin;
+          if (p1Won || p2Won) {
+            state.matchOver = true;
+            const winnerName = p1Won ? state.p1Name : state.p2Name;
+            const winnerEmoji = p1Won ? "🍓👑" : "🧸👑";
+            dom.victoryEmoji.textContent = winnerEmoji;
+            dom.victoryTitle.textContent = `مبروك الفوز لـ ${winnerName}!`;
+            dom.victorySub.textContent = `أنهت ${winnerName} ${state.targetRollsToWin} رولات سوشي! النتيجة النهائية: ${state.p1Name} (${state.p1Score}) — ${state.p2Name} (${state.p2Score}).`;
+            document.getElementById("nextOrderBtn").classList.add("hidden");
+            dom.victoryCard.classList.remove("hidden");
+            return;
+          }
+        }
+
+        // Show roll completed prompt so player can move to next order
+        state.matchOver = true;
+        document.getElementById("nextOrderBtn").classList.remove("hidden");
+        dom.victoryEmoji.textContent = "🎉🍣";
+        dom.victoryTitle.textContent = `أحسنتِ يا ${playerName}! اكتمل ${roll.title}!`;
+        dom.victorySub.textContent = `أضفتِ ${basePoints} نقاط إلى الرصيد${helpNote}. مستعدتان للطلب التالي؟`;
+        dom.victoryCard.classList.remove("hidden");
+      }
+
+      function revealHelpHint() {
+        if (state.matchOver) return;
+        const roll = getCurrentRoll();
+        const nextExpectedId = roll.sequence[state.placedIngredients.length];
+        const nextIng = getIngredientById(nextExpectedId);
+        if (!nextIng) return;
+
+        SoundFX.hintChime();
+        state.hintedIngredientId = nextIng.id;
+        state.hintsUsedOnRoll += 1;
+
+        dom.helpUsedBadge.classList.remove("hidden");
+        dom.hintCallout.classList.remove("hidden");
+        dom.hintMessageText.textContent = `تلميح: المكوّن المناسب للخطوة الحالية في "${roll.title}" هو ${nextIng.emoji} ${nextIng.name}.`;
+        dom.hintCountPill.textContent = `مساعدات هذا الرول: ${state.hintsUsedOnRoll}`;
+
+        renderIngredientsGrid();
+      }
+
+      // ==========================================
+      // 5. NAVIGATION & EVENT BINDINGS
+      // ==========================================
+      function startNewMatch() {
+        syncNamesAndModeUI();
+        state.matchOver = false;
+        state.activePlayer = 1;
+        state.p1Score = 0;
+        state.p2Score = 0;
+        state.p1Rolls = 0;
+        state.p2Rolls = 0;
+        state.currentRollIndex = 0;
+
+        dom.lobbyView.classList.add("hidden");
+        dom.kitchenView.classList.remove("hidden");
+        loadOrderForCurrentRoll();
+        showBanner("أهلاً بكم في مطبخ السوشي الكيوت! اختاروا المكونات بالترتيب 🍣", "info");
+      }
+
+      function returnToLobby() {
+        SoundFX.clickSoft();
+        state.matchOver = false;
+        dom.kitchenView.classList.add("hidden");
+        dom.lobbyView.classList.remove("hidden");
+        dom.feedbackBanner.classList.add("hidden");
+        syncNamesAndModeUI();
+      }
+
+      dom.selectTwoPlayersBtn.addEventListener("click", () => {
+        SoundFX.clickSoft();
+        state.mode = "two";
+        dom.selectTwoPlayersBtn.classList.add("active-mode");
+        dom.selectTwoPlayersBtn.classList.remove("bg-white", "text-[#4b345c]");
+        dom.selectSoloBtn.classList.remove("active-mode");
+        dom.selectSoloBtn.classList.add("bg-white", "text-[#4b345c]");
+        syncNamesAndModeUI();
+      });
+
+      dom.selectSoloBtn.addEventListener("click", () => {
+        SoundFX.clickSoft();
+        state.mode = "solo";
+        dom.selectSoloBtn.classList.add("active-mode");
+        dom.selectSoloBtn.classList.remove("bg-white", "text-[#4b345c]");
+        dom.selectTwoPlayersBtn.classList.remove("active-mode");
+        dom.selectTwoPlayersBtn.classList.add("bg-white", "text-[#4b345c]");
+        syncNamesAndModeUI();
+      });
+
+      dom.p1NameInput.addEventListener("input", syncNamesAndModeUI);
+      dom.p2NameInput.addEventListener("input", syncNamesAndModeUI);
+
+      document.getElementById("startKitchenBtn").addEventListener("click", () => {
+        SoundFX.hintChime();
+        startNewMatch();
+      });
+
+      document.getElementById("resetTotalsBtn").addEventListener("click", () => {
+        SoundFX.clickSoft();
+        state.p1Score = 0;
+        state.p2Score = 0;
+        state.p1Rolls = 0;
+        state.p2Rolls = 0;
+        refreshScoreboardAndTurn();
+        showBanner("تم تصفير النقاط والرولات المكتملة!", "info");
+      });
+
+      document.getElementById("lobbyBtn").addEventListener("click", returnToLobby);
+      document.getElementById("backHomeFromEndBtn").addEventListener("click", returnToLobby);
+
+      dom.soundBtn.addEventListener("click", () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        if (SoundFX.enabled) {
+          SoundFX.clickSoft();
+          dom.soundIcon.textContent = "🔊";
+          dom.soundText.textContent = "الصوت شغال";
+          dom.soundBtn.setAttribute("aria-pressed", "true");
+        } else {
+          dom.soundIcon.textContent = "🔇";
+          dom.soundText.textContent = "الصوت مكتوم";
+          dom.soundBtn.setAttribute("aria-pressed", "false");
+        }
+      });
+
+      dom.helpBtn.addEventListener("click", revealHelpHint);
+
+      dom.clearRollBtn.addEventListener("click", () => {
+        if (state.matchOver) return;
+        SoundFX.clickSoft();
+        resetCurrentRollAttempt(true);
+        showBanner("تم مسح المكونات الموضوعة على الحصيرة.", "info");
+      });
+
+      document.getElementById("nextOrderBtn").addEventListener("click", () => {
+        SoundFX.clickSoft();
+        state.currentRollIndex = (state.currentRollIndex + 1) % ROLL_ORDERS.length;
+        if (state.mode === "two") {
+          state.activePlayer = state.activePlayer === 1 ? 2 : 1;
+        }
+        state.matchOver = false;
+        loadOrderForCurrentRoll();
+      });
+
+      document.getElementById("newMatchBtn").addEventListener("click", () => {
+        SoundFX.clickSoft();
+        startNewMatch();
+      });
+
+      syncNamesAndModeUI();
+    })();
+  </script>
+</body>
+</html>
